@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>أثر الرصاص | معرض الفنانة فرحة فاتحي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Tajawal', sans-serif; background:#0d0d0d; color:#e5e5e5 }
+    .serif { font-family:'Amiri',serif }
+    .gold { background:linear-gradient(135deg,#e2c275,#997a3d); -webkit-background-clip:text; -webkit-text-fill-color:transparent }
+    .frame { background:linear-gradient(145deg,#1a1a1a,#111); border:1px solid rgba(197,160,89,.25); box-shadow:0 10px 30px rgba(0,0,0,.6); transition:.3s }
+    .frame:hover { transform:translateY(-4px); border-color:rgba(226,194,117,.6); box-shadow:0 15px 40px rgba(197,160,89,.12) }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-[#0d0d0d]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full border border-[#c5a059]/60 flex items-center justify-center bg-[#1a1a1a]"><i data-lucide="pen-tool" class="w-5 h-5 text-[#e2c275]"></i></div>
+        <div><h1 id="siteTitle" class="text-lg sm:text-xl font-bold gold leading-tight">أثر الرصاص</h1><p class="text-[11px] text-gray-400">بريشة الفنانة فرحة فاتحي</p></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="shareSite()" class="px-3 py-2 rounded-xl border border-white/15 bg-white/5 text-xs sm:text-sm flex items-center gap-2"><i data-lucide="share-2" class="w-4 h-4 text-[#c5a059]"></i><span class="hidden sm:inline">مشاركة الرابط</span></button>
+        <button id="loginBtn" onclick="openModal('loginModal')" class="px-3 py-2 rounded-xl border border-[#c5a059]/50 bg-[#161616] text-[#e2c275] text-xs sm:text-sm flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4"></i><span>بوابة المسؤول</span></button>
+        <div id="adminControls" class="hidden items-center gap-2">
+          <button onclick="openAdd()" class="px-3 py-2 rounded-xl bg-[#c5a059] text-[#111] text-xs font-bold flex gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i>إضافة رسمة</button>
+          <button onclick="logout()" class="p-2 rounded-xl border border-red-500/30 text-red-400" title="تسجيل الخروج"><i data-lucide="log-out" class="w-4 h-4"></i></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="relative py-14 sm:py-20 px-4 text-center border-b border-white/5">
+    <div class="max-w-3xl mx-auto">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#c5a059]/40 bg-[#1a1a1a]/80 text-[#e2c275] text-xs mb-6"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i>جميع الأعمال بريشة الفنانة فرحة فاتحي</span>
+      <h2 id="heroHeadline" class="text-3xl sm:text-5xl font-bold serif gold mb-4 leading-snug">حيث يتحدث الظل والنور بلغة الرصاص</h2>
+      <p id="heroSubtitle" class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed mb-6">معرض فني خاص يضم مجموعة مختارة من رسومات البورتريه، تخطيط الأسماء، الشعارات، والاسكتشات اليدوية المرسومة بدقة على الورق.</p>
+      <div class="border-t border-[#c5a059]/30 pt-3 px-6 inline-block"><span class="serif italic text-lg text-[#e2c275]/90">توقيع: فرحة فاتحي</span></div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 pb-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <div id="filters" class="flex flex-wrap justify-center gap-2">
+        <button data-category="all" onclick="filterArt('all')" class="cat px-4 py-2 rounded-full text-xs border border-[#c5a059] bg-[#c5a059] text-[#111]">الكل</button>
+        <button data-category="portrait" onclick="filterArt('portrait')" class="cat px-4 py-2 rounded-full text-xs border border-white/15 text-gray-300">بورتريه وأشخاص</button>
+        <button data-category="calligraphy" onclick="filterArt('calligraphy')" class="cat px-4 py-2 rounded-full text-xs border border-white/15 text-gray-300">رسم أسماء وخطوط</button>
+        <button data-category="logo" onclick="filterArt('logo')" class="cat px-4 py-2 rounded-full text-xs border border-white/15 text-gray-300">رسم شعارات</button>
+        <button data-category="sketch" onclick="filterArt('sketch')" class="cat px-4 py-2 rounded-full text-xs border border-white/15 text-gray-300">اسكتشات سريعة</button>
+      </div>
+      <div class="relative w-full md:w-64">
+        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+        <input id="search" oninput="render()" type="text" placeholder="ابحث باسم الرسمة أو الخامة..." class="w-full bg-[#161616] border border-white/15 rounded-xl pr-10 pl-4 py-2 text-sm outline-none">
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-20 flex-1">
+    <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+  </main>
+
+  <footer class="border-t border-white/10 bg-[#0a0a0a] py-8 px-4 text-center">
+    <p class="text-sm text-gray-400">جميع الحقوق الفكرية والرسومات محفوظة للفنانة <span class="text-[#e2c275] font-bold">فرحة فاتحي</span></p>
+    <p class="text-xs text-gray-600 mt-1">© <span id="year"></span> — معرض الفن بالرصاص</p>
+  </footer>
+
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-[#141414] border border-[#c5a059]/40 rounded-2xl w-full max-w-sm p-6 relative">
+      <button onclick="closeModal('loginModal')" class="absolute left-4 top-4"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="text-center mb-6"><div class="w-12 h-12 rounded-full border border-[#c5a059]/50 flex items-center justify-center mx-auto mb-3"><i data-lucide="shield-check" class="w-6 h-6 text-[#e2c275]"></i></div><h3 class="text-xl font-bold gold">بوابة المسؤول</h3></div>
+      <form onsubmit="login(event)" class="space-y-4"><input id="password" type="password" required placeholder="كلمة المرور" class="w-full bg-[#0d0d0d] border border-white/15 rounded-xl px-4 py-3 text-sm text-center"><button class="w-full py-3 rounded-xl bg-[#c5a059] text-[#111] font-bold">دخول للوحة التحكم</button></form>
+    </div>
+  </div>
+
+  <div id="addModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#141414] border border-[#c5a059]/40 rounded-2xl w-full max-w-lg p-6 my-8 relative">
+      <button onclick="closeModal('addModal')" class="absolute left-4 top-4"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-xl font-bold gold mb-5">إضافة رسمة جديدة</h3>
+      <form onsubmit="addArt(event)" class="space-y-4">
+        <input id="artTitle" required placeholder="اسم اللوحة" class="w-full bg-[#0d0d0d] border border-white/15 rounded-xl px-4 py-2.5">
+        <div class="grid grid-cols-2 gap-3">
+          <select id="artCategory" class="bg-[#0d0d0d] border border-white/15 rounded-xl px-3 py-2.5"><option value="portrait">بورتريه وأشخاص</option><option value="calligraphy">رسم أسماء وخطوط</option><option value="logo">رسم شعارات</option><option value="sketch">اسكتشات سريعة</option></select>
+          <input id="artYear" value="2026" class="bg-[#0d0d0d] border border-white/15 rounded-xl px-4 py-2.5">
+        </div>
+        <input id="artMedium" placeholder="الخامة / الأدوات" class="w-full bg-[#0d0d0d] border border-white/15 rounded-xl px-4 py-2.5">
+        <textarea id="artDesc" rows="2" placeholder="وصف قصير" class="w-full bg-[#0d0d0d] border border-white/15 rounded-xl px-4 py-2.5"></textarea>
+        <label class="block border border-dashed border-[#c5a059]/40 rounded-xl p-4 text-center cursor-pointer"><i data-lucide="upload-cloud" class="w-6 h-6 text-[#e2c275] mx-auto mb-1"></i><span class="text-xs text-gray-300">رفع صورة من الجهاز</span><input id="artFile" type="file" accept="image/*" class="hidden"></label>
+        <input id="artUrl" type="url" placeholder="أو رابط صورة مباشر" class="w-full bg-[#0d0d0d] border border-white/15 rounded-xl px-4 py-2">
+        <button class="w-full py-3 rounded-xl bg-[#c5a059] text-[#111] font-bold">نشر الرسمة</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/95 items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="bg-[#141414] border border-[#c5a059]/30 rounded-2xl max-w-4xl w-full overflow-hidden flex flex-col md:flex-row relative" onclick="event.stopPropagation()">
+      <button onclick="closeModal('lightbox')" class="absolute left-3 top-3 z-10 bg-black/60 rounded-full p-2"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <div class="md:w-3/5 bg-[#0a0a0a] flex items-center justify-center p-4"><img id="lbImage" class="max-h-[70vh] object-contain rounded-lg"></div>
+      <div class="md:w-2/5 p-6"><span id="lbCategory" class="text-xs border border-[#c5a059]/40 text-[#e2c275] px-3 py-1 rounded-full"></span><h3 id="lbTitle" class="text-2xl font-bold serif mt-4 mb-2"></h3><p id="lbDesc" class="text-sm text-gray-400 mb-4"></p><p id="lbMedium" class="text-xs text-gray-300"></p></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-[#1c1c1c] border border-[#c5a059]/60 px-5 py-3 rounded-xl text-sm"></div>
+
+  <script>
+    const labels={portrait:'بورتريه وأشخاص',calligraphy:'رسم أسماء وخطوط',logo:'رسم شعارات',sketch:'اسكتشات سريعة'};
+    let admin=false, category='all';
+    const svg=(title,type)=>{const shape=type==='portrait'?'<circle cx="200" cy="145" r="55" fill="none" stroke="#c5a059"/><path d="M120,260 C120,200 280,200 280,260" fill="none" stroke="#aaa"/>':type==='calligraphy'?'<path d="M100,180 Q200,90 300,180 T200,220" fill="none" stroke="#e2c275" stroke-width="2"/>':'<polygon points="200,80 280,210 120,210" fill="none" stroke="#b0b5ba"/><circle cx="200" cy="165" r="35" fill="none" stroke="#c5a059"/>';return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#181818"/>${shape}<text x="200" y="275" font-family="sans-serif" font-size="14" fill="#888" text-anchor="middle">${title}</text></svg>`)}
+    const defaults=[
+      {id:'1',title:'ملامح هادئة',category:'portrait',year:'2026',medium:'أقلام رصاص B2 - B6 على ورق كانسون',desc:'دراسة تظليل ناعم لملامح الوجه بالاعتماد على تباين الضوء والظل.',image:svg('ملامح هادئة','portrait')},
+      {id:'2',title:'تخطيط اسم فني',category:'calligraphy',year:'2026',medium:'قلم رصاص ميكانيكي وتظليل يدوي',desc:'تصميم اسم بخط انسيابي مع لمسات هندسية بسيطة.',image:svg('تخطيط اسم فني','calligraphy')},
+      {id:'3',title:'اسكتش شعار هندسي',category:'logo',year:'2026',medium:'رصاص وورق اسكتش بيج',desc:'فكرة أولية لشعار تجاري يجمع بين البساطة والفخامة.',image:svg('اسكتش شعار هندسي','logo')}
+    ];
+    let arts=JSON.parse(localStorage.getItem('farhaGallery')||'null')||defaults;
+    function save(){localStorage.setItem('farhaGallery',JSON.stringify(arts))}
+    function render(){
+      const q=document.getElementById('search').value.trim().toLower();
+      const filtered=arts.filter(a=>(category==='all'||a.category===category)&&(!q||`${a.title} ${a.medium} ${a.desc}`.toLower().includes(q)));
+      document.getElementById('gallery').innerHTML=filtered.map(a=>`<article class="frame rounded-2xl overflow-hidden"><div onclick="lightboxArt('${a.id}')" class="relative aspect-[4/3] bg-[#0a0a0a] cursor-pointer overflow-hidden"><img src="${a.image}" alt="${a.title}" class="w-full h-full object-cover"><span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-[#c5a059]/40 text-[#e2c275] text-[10px]">${labels[a.category]}</span></div><div class="p-4"><h3 class="text-base font-bold mb-1">${a.title}</h3><p class="text-xs text-gray-400 mb-3">${a.medium||''}</p><div class="flex justify-between border-t border-white/10 pt-3">${admin?`<div class="flex gap-2"><button onclick="editArt('${a.id}')" class="text-[#e2c275]"><i data-lucide="edit-2" class="w-4 h-4"></i></button><button onclick="deleteArt('${a.id}')" class="text-red-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`:`<span></span>`}<span class="text-[11px] text-gray-500">${a.year||'2026'}</span></div></div></article>`).join('');
+      lucide.createIcons();
+    }
+    function filterArt(c){category=c;document.querySelectorAll('.cat').forEach(b=>{const active=b.dataset.category===c;b.className=`cat px-4 py-2 rounded-full text-xs border ${active?'border-[#c5a059] bg-[#c5a059] text-[#111]':'border-white/15 text-gray-300'}`});render()}
+    function openModal(id){const el=document.getElementById(id);el.classList.remove('hidden');el.classList.add('flex')}
+    function closeModal(id){const el=document.getElementById(id);el.classList.add('hidden');el.classList.remove('flex')}
+    function openAdd(){document.getElementById('addModal').querySelector('form').reset();document.getElementById('artYear').value=new Date().getFullYear();openModal('addModal')}
+    function login(e){e.preventDefault();if(document.getElementById('password').value!==(localStorage.getItem('farhaPassword')||'1234'))return toast('كلمة المرور غير صحيحة');admin=true;closeModal('loginModal');document.getElementById('loginBtn').classList.add('hidden');document.getElementById('adminControls').classList.remove('hidden');document.getElementById('adminControls').classList.add('flex');render();toast('أهلاً بكِ يا فرحة')}
+    function logout(){admin=false;document.getElementById('loginBtn').classList.remove('hidden');document.getElementById('adminControls').classList.add('hidden');document.getElementById('adminControls').classList.remove('flex');render()}
+    async function compress(file){return new Promise((resolve,reject)=>{const r=new FileReader;r.onload=e=>{const img=new Image;img.onload=()=>{const c=document.createElement('canvas');const w=Math.min(900,img.width),h=Math.round(img.height*w/img.width);c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);resolve(c.toDataURL('image/jpeg',.72))};img.onerror=reject;img.src=e.target.result};r.onerror=reject;r.readAsDataURL(file)})}
+    async function addArt(e){e.preventDefault();const file=document.getElementById('artFile').files[0];let image=document.getElementById('artUrl').value.trim();if(file)image=await compress(file);if(!image)return toast('يرجى رفع صورة أو إدخال رابط');arts.unshift({id:String(Date.now()),title:artTitle.value.trim(),category:artCategory.value,year:artYear.value,medium:artMedium.value.trim()||'رصاص على ورق',desc:artDesc.value.trim(),image});save();closeModal('addModal');filterArt('all');toast('تم نشر الرسمة')}
+    function editArt(id){const a=arts.find(x=>x.id===id);if(!a)return;const title=prompt('اسم الرسمة',a.title);if(title){a.title=title.trim();save();render();toast('تم تعديل الرسمة')}}
+    function deleteArt(id){if(confirm('هل تريد حذف هذه الرسمة؟')){arts=arts.filter(a=>a.id!==id);save();render();toast('تم حذف الرسمة')}}
+    function lightboxArt(id){const a=arts.find(x=>x.id===id);if(!a)return;lbImage.src=a.image;lbTitle.textContent=a.title;lbCategory.textContent=labels[a.category];lbDesc.textContent=a.desc||'عمل فني يدوي بالرصاص.';lbMedium.textContent=a.medium||'رصاص على ورق';openModal('lightbox')}
+    function closeLightbox(e){if(e.target.id==='lightbox')closeModal('lightbox')}
+    function shareSite(){if(navigator.share)navigator.share({title:'أثر الرصاص',text:'معرض الفنانة فرحة فاتحي',url:location.href}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>toast('تم نسخ رابط المعرض'))}
+    function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.remove('hidden');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add('hidden'),3000)}
+    window.onload=()=>{year.textContent=new Date().getFullYear();render();lucide.createIcons()}
+  </script>
+</body>
+</html>
